@@ -8,7 +8,7 @@ import re
 import subprocess
 import zipfile
 
-ARCHIVE = 'd6c42cffda0fa16734e14e26013320b4f1a05278544dd5c5b8d05914bfbb8632'
+ARCHIVE = '217f76149f045742c781aa138eeb82fc0c47c9286aa1f9b8cd48cb8ea699c12e'
 CLASSES = {
     'li/cil/oc2/common/Main$NativeLoader.class': 'b5f32cff1dbbc882d5de1482549d2824006b48386f6bf5d982d69a6deb6e6fb5',
     'li/cil/oc2/common/inet/DefaultSessionLayer.class': '6f4a8b9c92b79f26695b3f21525e3c6c7649f16bb05903c11c8ce0e6d74bf0b8',

@@ -27,7 +27,7 @@ def validateCompatibilityProof = { File directory, String text ->
     def proof = new groovy.json.JsonSlurper().parse(proofFile)
     def receipt = new groovy.json.JsonSlurper().parse(new File(directory, 'source-fixture.json'))
     if (proof.schema != 'bc.oc2r_compat_proof.v1' || proof.fixture_directory != directory.canonicalPath ||
-            proof.archive_sha256 != 'd6c42cffda0fa16734e14e26013320b4f1a05278544dd5c5b8d05914bfbb8632' ||
+            proof.archive_sha256 != '217f76149f045742c781aa138eeb82fc0c47c9286aa1f9b8cd48cb8ea699c12e' ||
             proof.target_class_sha256 != '6f4a8b9c92b79f26695b3f21525e3c6c7649f16bb05903c11c8ce0e6d74bf0b8' ||
             proof.compat_provider_sha256 != receipt.compat_provider_sha256 ||
             !(proof.compat_provider_sha256 ==~ /[a-f0-9]{64}/) ||

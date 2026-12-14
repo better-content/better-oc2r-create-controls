@@ -26,7 +26,7 @@ import java.util.zip.ZipInputStream;
 @GameTestHolder("better_oc2r_create_controls")
 @net.minecraftforge.gametest.PrefixGameTestTemplate(false)
 public final class Oc2rCompatibilityTests {
-    private static final String ARCHIVE = "d6c42cffda0fa16734e14e26013320b4f1a05278544dd5c5b8d05914bfbb8632";
+    private static final String ARCHIVE = "217f76149f045742c781aa138eeb82fc0c47c9286aa1f9b8cd48cb8ea699c12e";
     private static final String TARGET = "6f4a8b9c92b79f26695b3f21525e3c6c7649f16bb05903c11c8ce0e6d74bf0b8";
     private static final String ROOTFS = "cf46784e33abfe678c5635a73deb6b3e8cf1b888492475ad8ba4eccc8902574b";
     private static final String SCRIPTS = "34066cda83ea2b274fb0b27d03391ae190b067d6d13cc12af7795b8802cbba85";
