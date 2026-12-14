@@ -35,7 +35,7 @@ def validateCompatibilityProof = { File directory, String text ->
             proof.compat_provider_sha256 != sha256(new File(System.getenv('BC_CUSTOM_MOD_JAR_DIR') ?: '', 'better-compat-fixes-0.1.9.jar').bytes) ||
             proof.network != [echo_snapshot:true, caller_consumed:true, udp_roundtrip:true, tcp_roundtrip:true] ||
             proof.filesystems != [rootfs_sha256:'cf46784e33abfe678c5635a73deb6b3e8cf1b888492475ad8ba4eccc8902574b',
-                scripts_zip_sha256:'34066cda83ea2b274fb0b27d03391ae190b067d6d13cc12af7795b8802cbba85', all_descriptors_loaded:true])
+                scripts_zip_sha256:'5565022918106c40f4fdfd2fdc5ae3d629e661345b457c09251ff4329bab6a70', all_descriptors_loaded:true])
         throw new GradleException('Invalid OC2R functional proof binding/capabilities')
     def marker = 'BC_OC2R_COMPAT_V1 proof_sha256=' + sha256(proofFile.bytes)
     if (text.readLines().count { it.endsWith(marker) } != 1) throw new GradleException('Missing/duplicate native OC2R proof digest')

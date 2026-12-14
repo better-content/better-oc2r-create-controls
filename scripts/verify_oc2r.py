@@ -20,7 +20,7 @@ DATA = {
     'rootfs.json': '223d3da31c8595cf9a83053ef612266386ce99cd4be023fe0282474d676ebdbe',
     'rootfs.dsk': 'cf46784e33abfe678c5635a73deb6b3e8cf1b888492475ad8ba4eccc8902574b',
     'scripts.json': '118f89e3aa16256c7bc07c2dd7147f05a9aec8dbf6a7e8af3d657e78fcc756f7',
-    'scripts.zip': '34066cda83ea2b274fb0b27d03391ae190b067d6d13cc12af7795b8802cbba85',
+    'scripts.zip': '5565022918106c40f4fdfd2fdc5ae3d629e661345b457c09251ff4329bab6a70',
 }
 def sha(data): return hashlib.sha256(data).hexdigest()
 def require(value, message):
@@ -44,7 +44,7 @@ def verify(path):
         require(names == ['data/oc2r/file_systems/rootfs.json', 'data/oc2r/file_systems/scripts.json'], 'Descriptor population drift')
         for name in names: descriptor(z.read(name), resources)
         with zipfile.ZipFile(io.BytesIO(z.read('data/oc2r/file_systems/scripts.zip'))) as scripts:
-            require(len([n for n in scripts.namelist() if not n.endswith('/')]) == 17, 'Layer population drift')
+            require(len([n for n in scripts.namelist() if not n.endswith('/')]) == 16 and 'bin/tcpdump' not in scripts.namelist(), 'Layer population drift')
         require(not 'file_systems/README.md'.endswith('.json'), 'Documentation admitted as descriptor')
         # Independent negative controls: documentation/invalid JSON/unknown types/bad or missing
         # references cannot earn compatibility proof. These are reader-oracle controls, not native reloads.
